@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>netstandard2.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <LangVersion>latest</LangVersion>
+
+        <AnalyzerRoslynVersion>4.0</AnalyzerRoslynVersion>
+        <IncludeBuildOutput>false</IncludeBuildOutput>
+        <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+        <IsRoslynComponent>true</IsRoslynComponent>
+        <RepositoryUrl>https://github.com/PavelLev/RemindMeAnalyzer</RepositoryUrl>
+        <PackageProjectUrl>https://github.com/PavelLev/RemindMeAnalyzer</PackageProjectUrl>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <PackageLicenseFile>LICENSE</PackageLicenseFile>
+        <PackageTags>DiagnosticAnalyzer,Analyzer,Reminder</PackageTags>
+        <Description>An analyzer that reminds you in case of namespace change.</Description>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" Version="3.3.4" PrivateAssets="all" />
+        <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="4.3.0" PrivateAssets="all" /> <!--Changing this version may break Visual Studio compatibility-->
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\RemindMeAnalyzer.Markers\RemindMeAnalyzer.Markers.csproj" PrivateAssets="all" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Include="..\..\LICENSE" Pack="true" PackagePath="" Visible="false" />
+        <None Include="..\..\README.md" Pack="true" PackagePath="" Visible="false" />
+        <None Include="$(OutputPath)\$(TargetFileName)" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+        <None Include="$(OutputPath)\RemindMeAnalyzer.Markers.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+        <None Include="$(OutputPath)\RemindMeAnalyzer.Markers.dll" Pack="true" PackagePath="lib\netstandard2.0" Visible="true" />
+    </ItemGroup>
+
+</Project>

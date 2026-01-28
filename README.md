@@ -40,5 +40,5 @@ Warning RM1000 : Message "Rename to FullName" is shown because namespace was cha
 
 To add a package reference to the analyzer:
 ```xml
-        <PackageReference Include="RemindMeAnalyzer" Version="0.1.0" PrivateAssets="all" ExcludeAssets="runtime" />
+        <PackageReference Include="RemindMeAnalyzer" Version="0.1.1" PrivateAssets="all" ExcludeAssets="runtime" />
 ```
